@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>红心发卡器 · 管理员登录</title>
+  <link rel="icon" href="./logo.png" type="image/png">
+  <link rel="stylesheet" href="./app.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="返回 Bailan766 控制中心"><img src="./logo.png" width="34" height="34" alt=""><span>红心 Cinema Pro<small>发卡工作台</small></span></a>
+    <div class="top-actions"><span id="sessionStatus" class="session-status">管理员访问</span><button id="lockButton" class="quiet-button" hidden>锁定退出</button><a class="home-link" href="../">控制中心</a></div>
+  </header>
+  <main class="sheet" id="loginScreen">
+    <div class="intro">
+      <p class="context-label">红心发卡器</p>
+      <h1>登录发卡工作台</h1>
+      <p class="intro-copy">使用管理员账号登录，继续为设备签发永久激活码。</p>
+      <div class="license-paper" aria-label="设备绑定的永久激活卡">
+        <div class="paper-top"><img src="./logo.png" width="28" height="28" alt=""><span>红心 Cinema Pro</span><span class="paper-number">Key 01</span></div>
+        <strong>永久激活</strong>
+        <span class="paper-caption">每一张卡，对应一台设备。</span>
+        <div class="paper-bottom"><span>设备绑定</span><span>ECDSA 签名</span><span>原有卡密格式</span></div>
+      </div>
+      <div class="feature-lines"><p><b>签发与验卡</b><span>沿用原有发卡器，兼容当前 APK。</span></p><p><b>发卡账本</b><span>加密保存在当前浏览器，支持导入和导出。</span></p></div>
+    </div>
+    <section class="login-panel" aria-labelledby="loginHeading">
+      <h2 id="loginHeading">管理员登录</h2>
+      <p class="panel-description">输入你设置的账号和密码。</p>
+      <form id="loginForm">
+        <label for="username">账号</label>
+        <input id="username" name="username" inputmode="numeric" autocomplete="username" required placeholder="管理员账号" maxlength="64">
+        <label for="password">密码</label>
+        <div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" required placeholder="输入密码"><button type="button" id="togglePassword" class="reveal-button" aria-label="显示密码" aria-pressed="false">显示</button></div>
+        <p id="loginError" class="error-message" role="alert" hidden></p>
+        <button id="loginButton" class="primary-button" type="submit">登录并打开算码器<span aria-hidden="true">→</span></button>
+      </form>
+      <p class="login-note">刷新页面后需重新登录。闲置 15 分钟将自动锁定。</p>
+      <div class="panel-footer"><span>仅供管理员使用</span><a href="https://github.com/Bailan766/RedHeart-Cinema-Pro/releases/tag/v3.5.2" target="_blank" rel="noopener noreferrer">应用下载 ↗</a></div>
+    </section>
+  </main>
+  <section id="workbench" class="workbench" hidden aria-label="原有红心发卡器"><iframe id="generatorFrame" title="红心永久激活码发卡器" sandbox="allow-scripts allow-same-origin allow-downloads allow-modals" allow="clipboard-read; clipboard-write"></iframe></section>
+  <noscript>请启用 JavaScript 后登录发卡工作台。</noscript>
+</body>
+</html>

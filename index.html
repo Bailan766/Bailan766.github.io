@@ -695,6 +695,7 @@
   <div class="nav-btn" onclick="switchTab('esp32')">⚡ ESP32 固件烧录</div>
   <div class="nav-btn" onclick="switchTab('score')">📊 七天学堂查分</div>
   <div class="nav-btn" onclick="switchTab('speaker')">📱 iPhone 4s 物理智能体</div>
+  <div class="nav-btn" onclick="switchTab('redheart')">红心发卡器</div>
 </nav>
 
 <!-- Main Workspace -->
@@ -710,7 +711,7 @@
       </div>
 
       <p class="hero-desc">
-        统一协同管理三大核心业务模块：基于 Web Serial 串口通信的 <strong>ESP32 固件在线烧录中心</strong>、突破排名限制的 <strong>七天学堂成绩分析系统</strong>，以及由 <strong>Gemini 3.1 实体物理驱动的 iPhone 4s 智能音箱</strong>。支持在当前工作台无缝切换与外网安全直连。
+        统一协同管理硬件、成绩与应用工具：基于 Web Serial 串口通信的 <strong>ESP32 固件在线烧录中心</strong>、突破排名限制的 <strong>七天学堂成绩分析系统</strong>，以及由 <strong>Gemini 3.1 实体物理驱动的 iPhone 4s 智能音箱</strong>。另已接入需账号密码登录的 <strong>红心发卡器</strong>，可在当前工作台直接打开。
       </p>
 
       <div class="telemetry-grid">
@@ -865,6 +866,13 @@
     <iframe id="frame-speaker" src="https://fg6b8jsk-8080.jpe1.devtunnels.ms"></iframe>
   </div>
 
+  <div id="pane-redheart" class="view-pane">
+    <div class="frame-toolbar">
+      <div class="frame-url-box"><span>红心 Cinema Pro · 发卡工作台</span></div>
+      <div class="frame-btns"><a class="mini-btn" href="./redheart/" target="_blank" rel="noopener">独立打开 ↗</a></div>
+    </div>
+    <iframe id="frame-redheart" data-src="./redheart/" title="红心发卡器管理员登录" allow="clipboard-read; clipboard-write"></iframe>
+  </div>
 </main>
 
 <script>
@@ -888,6 +896,11 @@ function switchTab(name) {
   } else if(name === "speaker") {
     btns[3].classList.add("active");
     document.getElementById("pane-speaker").classList.add("active");
+  } else if(name === "redheart") {
+    btns[4].classList.add("active");
+    document.getElementById("pane-redheart").classList.add("active");
+    var keygen = document.getElementById("frame-redheart");
+    if(!keygen.getAttribute("src")) keygen.src = keygen.dataset.src;
   }
 }
 
