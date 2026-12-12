@@ -15,7 +15,7 @@ button:hover{background:#eef5fa}button.on{background:#2f6fb2;color:#fff;border-c
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <div id="app"></div>
-<div id="ui"><h1>蓝光中学 · 3D 校园</h1><p>v10 GPT操盘版 · Blender + Three.js</p>
+<div id="ui"><h1>蓝光中学 · 3D 校园</h1><p>v11 GPT6.3全素材版 · Blender + Three.js</p>
 <div class="btns" id="views"></div>
 <div class="btns" style="margin-top:6px"><button id="btnFlags" class="on">彩旗</button><button id="btnLabels" class="on">标注</button><button id="btnSeason">冬季</button><button id="btnSpin">自动旋转</button></div></div>
 <div id="hint">拖动旋转 · 滚轮/双指缩放 · 右键平移</div>
@@ -149,8 +149,8 @@ const plazaTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c6c8c9';g.fillRect(0,0,
   for(let i=0;i<=16;i++){g.beginPath();g.moveTo(i*w/16,0);g.lineTo(i*w/16,h);g.stroke();
     g.beginPath();g.moveTo(0,i*h/16);g.lineTo(w,i*h/16);g.stroke();}},9,11);
 const plazaMat=new THREE.MeshStandardMaterial({map:plazaTex,roughness:0.95});
-plane(104,122,plazaMat,-10,82,0.07); box(22,0.22,22,M(0x3a4048),-10,0.11,82);
-plane(86,50,plazaMat,108,98,0.06); plane(58,36,plazaMat,-161,53,0.06);
+plane(90,122,plazaMat,-8,77,0.07); box(22,0.22,22,M(0x3a4048),-8,0.11,77);
+plane(68,34,plazaMat,86,58,0.06); plane(58,36,plazaMat,-161,53,0.06);
 const roadTex=canvasTex(256,512,(g,w,h)=>{g.fillStyle='#a3a39e';g.fillRect(0,0,w,h);
   g.fillStyle='#d8b93c';g.fillRect(w/2-4,0,8,h);},1,8);
 const roadMat=new THREE.MeshStandardMaterial({map:roadTex,roughness:0.97});
@@ -169,8 +169,8 @@ const gateTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b5b0a4';g.fillRect(0,0,w
     g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64-h,h);g.stroke();}},3,2);
 {const ap=plane(90,55,new THREE.MeshStandardMaterial({map:gateTex,roughness:0.95}),150,330,0.07);ap.rotation.z=0.5;}
 /* main building */
-building(-36,0,44,22,6);building(36,0,44,22,6);
-box(28,23,20,M(0x2c4258,0.35),0,11.5,0);
+building(-27,0,28,20,7);building(27,0,28,20,7);
+box(26,25,19,M(0x2c4258,0.35),0,12.5,0);
 building(-68,10,14,38,4,{blueGround:true});building(68,10,14,38,4,{blueGround:true});
 cyl(6,6.6,4,M(0xf0ead8),0,24,0,24);sph(5.2,M(0xc9a24d,0.35),0,29.5,0);
 {const t=textPlane('蓝 光 中 学',44,5,{fg:'#c22e22',font:'bold 150px "Microsoft YaHei",serif'});
@@ -184,38 +184,38 @@ for(let i=0;i<8;i++)sph(0.55,M(0xc22e22,0.6),-21+i*6,5.2,17,1,1.15,1);
 for(const sx of[-1,1])for(let i=0;i<5;i++)box(0.5,2.6,14,M(0x8a6a52),sx*(22+i*9),23.4,0);
 for(let i=0;i<12;i++)car(-44+i*8,24,[0xf0f0f0,0x22262c,0xb8bcc0,0x7a2020][i%4],Math.PI/2);
 /* east: Sixian (south), Ziqiang (north), lecture halls behind */
-building(108,58,86,16,4,{blueGround:true});corridor(108,66,86,4);
-building(108,20,82,16,4,{blueGround:true});corridor(108,28,82,4);
-building(70,39,12,24,4,{blueGround:true});building(146,39,12,24,4,{blueGround:true});
+building(87,29,66,16,5,{blueGround:true});corridor(87,37,66,5);
+building(87,-13,66,16,5,{blueGround:true});corridor(87,-5,66,5);
+building(57,8,6,42,4,{blueGround:true});building(117,8,6,42,4,{blueGround:true});
 {const s1=textPlane('思 贤 楼',22,3.6,{fg:'#1d4e9e',font:'bold 130px "Microsoft YaHei",sans-serif'});
- s1.position.set(108,13.5,68.2);G.add(s1);
+ s1.position.set(87,16.5,39.2);G.add(s1);
  const s2=textPlane('自 强 楼',22,3.6,{fg:'#1d4e9e',font:'bold 130px "Microsoft YaHei",sans-serif'});
- s2.position.set(108,13.5,30.2);G.add(s2);
+ s2.position.set(87,16.5,-2.8);G.add(s2);
  const rs=textPlane('创 中 国 名 校',40,4,{fg:'#c9a24d',font:'bold 110px "Microsoft YaHei",serif'});
- rs.position.set(108,17.5,58);G.add(rs);
+ rs.position.set(87,20.5,29);G.add(rs);
  const c1=textPlane('披星戴月时书香盈耳',3.2,13,{fg:'#dfe9f5',font:'bold 90px "Microsoft YaHei",serif'});
- c1.position.set(70,8,68.2);G.add(c1);
+ c1.position.set(57,9,39.2);G.add(c1);
  const c2=textPlane('含英咀华学业必成',3.2,13,{fg:'#dfe9f5',font:'bold 90px "Microsoft YaHei",serif'});
- c2.position.set(146,8,68.2);G.add(c2);
+ c2.position.set(117,9,39.2);G.add(c2);
  const v1=textPlane('山登绝顶我为峰',3.4,14,{fg:'#dfe9f5',font:'bold 96px "Microsoft YaHei",serif'});
- v1.position.set(70,8,30.2);G.add(v1);
+ v1.position.set(57,9,-2.8);G.add(v1);
  const v2=textPlane('到无边天作岸',3.4,14,{fg:'#dfe9f5',font:'bold 96px "Microsoft YaHei",serif'});
- v2.position.set(146,8,30.2);G.add(v2);}
-for(const z of[-22,-54]){
-  building(96,z,38,22,2,{base:'#9c6248'});
-  const arch=new THREE.Mesh(new THREE.CylinderGeometry(11,11,38,20,1,false,0,Math.PI),
+ v2.position.set(117,9,-2.8);G.add(v2);}
+for(const x of[72,102]){
+  building(x,-43,25,23,2,{base:'#9c6248'});
+  const arch=new THREE.Mesh(new THREE.CylinderGeometry(11.5,11.5,25,20,1,false,0,Math.PI),
     new THREE.MeshStandardMaterial({color:0x42869d,roughness:0.45,side:THREE.DoubleSide}));
-  arch.rotation.z=Math.PI/2;arch.rotation.y=Math.PI/2;arch.position.set(96,7.2,z);
+  arch.rotation.z=Math.PI/2;arch.rotation.y=Math.PI/2;arch.position.set(x,7.2,-43);
   arch.castShadow=true;G.add(arch);}
 /* west teaching x6 + dorms x4 */
-for(const [x,z,w] of [[-108,-86,80],[-108,-52,80],[-108,-18,80],[-112,20,68],[-178,-69,72],[-178,-35,72]]){
-  building(x,z,w,15,4,{blueGround:true});corridor(x,z+7.5,w,4);}
-for(const [x,z] of [[-70,-69],[-70,-35],[-144,-52]])box(10,10.8,20,M(0xa96a4e),x,5.4,z);
+for(const [x,z,w] of [[-87,29,66],[-87,-10,66],[-87,-49,66],[-87,-84,58]]){
+  building(x,z,w,16,5,{blueGround:true});corridor(x,z+8,w,5);}
+box(6,14,78,M(0xa96a4e),-57,7,-10);
 {const t=textPlane('蓝光第一 我们第一',34,3.4,{fg:'#1d4e9e',font:'bold 96px "Microsoft YaHei",sans-serif'});
- t.position.set(-108,11.5,-10.2);G.add(t);}
-for(const z of[-102,-68,-34,0]){
-  building(-249,z,68,16,5,{base:'#a66b60'});
-  prismRoof(-249,z,69,17.5,2.6,0xbe7e85).position.y=18.2;}
+ t.position.set(-87,14.5,37.2);G.add(t);}
+for(const z of[-94,-60,-26,8,42]){
+  building(-171,z,76,16,6,{base:'#a66b60'});
+  prismRoof(-171,z,77,17.5,2.6,0xbe7e85).position.y=21.8;}
 for(const [x,z] of [[-140,27.7],[-84,27.7],[84,68.2],[132,68.2],[84,30.2],[132,30.2]])
   box(0.9,4.6,0.12,M(0xc22e22,0.7),x,2.6,z);
 /* sports east */
@@ -229,7 +229,7 @@ const trackTex=canvasTex(512,1024,(g,w,h)=>{
   g.strokeRect(w*0.36,h*0.16,w*0.28,h*0.09);g.strokeRect(w*0.36,h*0.75,w*0.28,h*0.09);
   g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=3;
   for(let i=1;i<7;i++){g.beginPath();g.roundRect(i*w*0.022,i*h*0.016,w-i*w*0.044,h-i*h*0.032,110);g.stroke();}});
-plane(96,178,new THREE.MeshStandardMaterial({map:trackTex,roughness:0.95}),218,-48,0.08);
+plane(104,176,new THREE.MeshStandardMaterial({map:trackTex,roughness:0.95}),184,0,0.08);
 const courtTex=canvasTex(768,432,(g,w,h)=>{g.fillStyle='#2e6fb0';g.fillRect(0,0,w,h);
   for(let cx=0;cx<3;cx++)for(let cy=0;cy<2;cy++){
     const x=cx*w/3+12,y=cy*h/2+12,ww=w/3-24,hh=h/2-24;
@@ -237,14 +237,13 @@ const courtTex=canvasTex(768,432,(g,w,h)=>{g.fillStyle='#2e6fb0';g.fillRect(0,0,
     g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=3;g.strokeRect(x,y,ww,hh);
     g.beginPath();g.arc(x+ww/2,y+hh/2,26,0,7);g.stroke();}});
 const courtMat=new THREE.MeshStandardMaterial({map:courtTex,roughness:0.95});
-plane(96,54,courtMat,218,-168,0.08);plane(96,54,courtMat,218,72,0.08);
-for(const [x,z] of [[186,-180],[218,-180],[250,-180],[186,-156],[218,-156],[250,-156],
-                   [186,60],[218,60],[250,60],[186,84],[218,84],[250,84]]){
+plane(96,36,courtMat,184,-110,0.08);plane(96,36,courtMat,184,110,0.08);
+for(const [x,z] of [[152,-118],[184,-118],[216,-118],[152,-102],[184,-102],[216,-102],[152,102],[184,102],[216,102],[152,118],[184,118],[216,118]]){
   cyl(0.14,0.14,3.9,M(0x555c62,0.5),x,1.95,z,8);box(1.8,1.1,0.1,M(0xf0f0f0),x,3.6,z+0.5);}
 {const fm=new THREE.MeshStandardMaterial({color:0x2e5d43,transparent:true,opacity:0.5,side:THREE.DoubleSide});
  const mk=(w,x,z,ry)=>{const f=new THREE.Mesh(new THREE.PlaneGeometry(w,2.8),fm);
    f.position.set(x,1.4,z);f.rotation.y=ry;G.add(f);};
- mk(100,218,-139,0);mk(100,218,43,0);mk(182,168,-48,Math.PI/2);mk(182,268,-48,Math.PI/2);}
+ mk(108,184,-90,0);mk(108,184,90,0);mk(180,130,0,Math.PI/2);mk(180,238,0,Math.PI/2);}
 /* gate southeast */
 {const wall=box(52,4.8,1.8,M(0x232a33,0.6),150,2.4,352,0.5);
  const name=textPlane('蓝 光 中 学',42,4.4,{fg:'#e3b94e',font:'bold 170px "Microsoft YaHei",serif'});
@@ -343,12 +342,12 @@ for(let i=0;i<6;i++)building(338,-160+i*90,20,46,12+((i*5)%6),{base:'#bfb6a8',co
 for(let i=0;i<5;i++)building(-330,-120+i*70,26,20,3,{base:'#c4b49c',cols:6});
 /* labels + views + ui */
 label('东南门',150,20,340);label('林荫大道',90,18,232);label('中心广场',-10,16,82);
-label('主楼',0,42,0);label('思贤楼',108,24,58);label('自强楼',108,24,20);label('报告厅',96,20,-38);
-label('教学楼',-130,24,-52);label('宿舍区',-249,30,-51);
-label('北篮球场',218,16,-168);label('田径场',218,18,-48);label('南篮球场',218,16,72);
+label('主楼',0,42,0);label('思贤楼',87,26,29);label('自强楼',87,26,-13);label('报告厅',87,20,-43);
+label('教学楼',-87,26,-10);label('宿舍区',-171,32,-26);
+label('北篮球场',184,16,-110);label('田径场',184,18,0);label('南篮球场',184,16,110);
 const views={'鸟瞰全景':[[430,330,520],[0,0,30]],'校门大道':[[210,60,430],[90,10,220]],
- '中心广场':[[-10,42,270],[-10,12,40]],'思贤自强楼':[[108,52,190],[108,8,30]],
- '田径场':[[218,150,190],[218,0,-48]],'宿舍教学区':[[-170,120,190],[-170,0,-50]]};
+ '中心广场':[[-10,42,270],[-10,12,40]],'思贤自强楼':[[87,52,160],[87,8,8]],
+ '田径场':[[184,150,190],[184,0,0]],'宿舍教学区':[[-130,120,170],[-130,0,-30]]};
 const viewsEl=document.getElementById('views');
 for(const [name,[[cx,cy,cz],[tx,ty,tz]]] of Object.entries(views)){
   const b=document.createElement('button');b.textContent=name;
