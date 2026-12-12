@@ -15,7 +15,7 @@ button:hover{background:#eef5fa}button.on{background:#2f6fb2;color:#fff;border-c
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <div id="app"></div>
-<div id="ui"><h1>蓝光中学 · 3D 校园</h1><p>航拍全景校正版 · Blender + Three.js</p>
+<div id="ui"><h1>蓝光中学 · 3D 校园</h1><p>教学楼数量校正版 · Blender + Three.js</p>
 <div class="btns" id="views"></div>
 <div class="btns" style="margin-top:6px"><button id="btnFlags" class="on">彩旗</button><button id="btnLabels" class="on">标注</button><button id="btnSeason">冬季</button><button id="btnSpin">自动旋转</button></div></div>
 <div id="hint">拖动旋转 · 滚轮/双指缩放 · 右键平移</div>
@@ -206,18 +206,18 @@ for(const sx of[-1,1]){ // L-shaped side wings turning south + connector bridges
   for(let i=0;i<14;i++)car(-58+i*8.6,-3.5,carCols[i%6],Math.PI/2);    // parked row
 }
 /* ---------- west/northwest teaching bars + dorms interleaved (satellite) ---------- */
-for(const [x,z,w] of [[-118,-118,86],[-118,-84,86],[-118,-50,86],[-118,-16,86],[-118,18,86],[-52,-150,72]]){
+for(const [x,z,w] of [[-150,-152,78],[-62,-152,78],[-150,-118,78],[-62,-118,78],[-138,-84,62],[-62,-84,70]]){
   building(x,z,w,15,4,{blueGround:true});corridor(x,z+7.5,w,4);
 }
-for(const z of[-101,-67,-33,1])box(10,10.8,19,M(0xc08a68),-80,5.4,z);
+for(const [x,z] of [[-106,-135],[-106,-101],[-100,-84]])box(10,10.8,19,M(0xc08a68),x,5.4,z);
 {const t=textPlane('蓝光第一 我们第一',34,3.4,{fg:'#1d4e9e',font:'bold 96px "Microsoft YaHei",sans-serif'});
-  t.position.set(-118,11.5,-42.2);G.add(t);
+  t.position.set(-62,11.5,-76.2);G.add(t);
   const t2=textPlane('山登绝顶我为峰',26,3.2,{fg:'#1d4e9e',font:'bold 96px "Microsoft YaHei",sans-serif'});
-  t2.position.set(-118,11.5,25.8);G.add(t2);
+  t2.position.set(-138,11.5,-76.2);G.add(t2);
   const t3=textPlane('自强楼',3.4,10,{fg:'#1d4e9e',font:'bold 150px "Microsoft YaHei",sans-serif'});
-  t3.position.set(-74.6,9,18);t3.rotation.y=Math.PI/2;G.add(t3);
+  t3.position.set(-106.6,9,-84);t3.rotation.y=Math.PI/2;G.add(t3);
   const roofSign=textPlane('创 中 国 名 校',40,4,{fg:'#c9a24d',font:'bold 110px "Microsoft YaHei",serif'});
-  roofSign.position.set(-118,17.5,-84);G.add(roofSign);}
+  roofSign.position.set(-62,17.5,-118);G.add(roofSign);}
 for(const z of[-118,-90,-28,0]){                                     // 4 pink dorms, west middle
   building(-206,z,62,15,5,{base:'#bb8464'});
   prismRoof(-206,z,63,16.5,2.6,0xd94f6e).position.y=18.2;
@@ -264,7 +264,10 @@ for(const [x,z,w,d] of [[98,-72,34,20],[98,-40,34,20]]){             // blue arc
   arch.rotation.z=Math.PI/2;arch.rotation.y=Math.PI/2;arch.position.set(x,7.2,z);
   arch.castShadow=true;G.add(arch);
 }
-building(104,-6,74,15,4,{blueGround:true});corridor(104,1.5,74,4);   // east teaching bar
+building(108,-52,80,15,4,{blueGround:true});corridor(108,-44.5,80,4); // east complex north wing
+building(108,2,84,15,4,{blueGround:true});corridor(108,9.5,84,4);     // east complex south wing
+building(72,-25,15,40,4,{blueGround:true});                             // east complex west wing
+building(144,-25,15,40,4,{blueGround:true});                            // east complex east wing
 /* ---------- gate: southeast, opening east (satellite) ---------- */
 {box(1.8,4.8,48,M(0x232a33,0.6),258,2.4,84);
   const name=textPlane('蓝 光 中 学',42,4.4,{fg:'#e3b94e',font:'bold 170px "Microsoft YaHei",serif'});
