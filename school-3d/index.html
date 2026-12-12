@@ -15,7 +15,7 @@ button:hover{background:#eef5fa}button.on{background:#2f6fb2;color:#fff;border-c
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <div id="app"></div>
-<div id="ui"><h1>蓝光中学 · 3D 校园</h1><p>思贤楼自强楼报告厅版 · Blender + Three.js</p>
+<div id="ui"><h1>蓝光中学 · 3D 校园</h1><p>思贤楼照片细节版 · Blender + Three.js</p>
 <div class="btns" id="views"></div>
 <div class="btns" style="margin-top:6px"><button id="btnFlags" class="on">彩旗</button><button id="btnLabels" class="on">标注</button><button id="btnSeason">冬季</button><button id="btnSpin">自动旋转</button></div></div>
 <div id="hint">拖动旋转 · 滚轮/双指缩放 · 右键平移</div>
@@ -215,7 +215,7 @@ for(const [x,z] of [[-106,-135],[-106,-101],[-100,-84]])box(10,10.8,19,M(0xc08a6
   const t2=textPlane('山登绝顶我为峰',26,3.2,{fg:'#1d4e9e',font:'bold 96px "Microsoft YaHei",sans-serif'});
   t2.position.set(-138,11.5,-76.2);G.add(t2);
   const roofSign=textPlane('创 中 国 名 校',40,4,{fg:'#c9a24d',font:'bold 110px "Microsoft YaHei",serif'});
-  roofSign.position.set(-62,17.5,-118);G.add(roofSign);}
+  roofSign.position.set(108,17.5,2);G.add(roofSign);}
 for(const z of[-118,-90,-28,0]){                                     // 4 pink dorms, west middle
   building(-206,z,62,15,5,{base:'#bb8464'});
   prismRoof(-206,z,63,16.5,2.6,0xd94f6e).position.y=18.2;
@@ -267,7 +267,11 @@ building(108,2,84,15,4,{blueGround:true});corridor(108,9.5,84,4);     // Sixian 
 {const s1=textPlane('思 贤 楼',22,3.6,{fg:'#1d4e9e',font:'bold 130px "Microsoft YaHei",sans-serif'});
  s1.position.set(108,13.5,9.8);G.add(s1);
  const s2=textPlane('自 强 楼',22,3.6,{fg:'#1d4e9e',font:'bold 130px "Microsoft YaHei",sans-serif'});
- s2.position.set(108,13.5,-44.2);G.add(s2);}
+ s2.position.set(108,13.5,-44.2);G.add(s2);
+ const c1=textPlane('披星戴月时书香盈耳',3.2,13,{fg:'#dfe9f5',font:'bold 90px "Microsoft YaHei",serif'});
+ c1.position.set(70,8,9.8);G.add(c1);
+ const c2=textPlane('含英咀华学业必成',3.2,13,{fg:'#dfe9f5',font:'bold 90px "Microsoft YaHei",serif'});
+ c2.position.set(146,8,9.8);G.add(c2);}
 building(72,-25,15,40,4,{blueGround:true});                             // east complex west wing
 building(144,-25,15,40,4,{blueGround:true});                            // east complex east wing
 /* ---------- gate: southeast, opening east (satellite) ---------- */
