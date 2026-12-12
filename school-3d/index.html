@@ -15,7 +15,7 @@ button:hover{background:#eef5fa}button.on{background:#2f6fb2;color:#fff;border-c
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <div id="app"></div>
-<div id="ui"><h1>蓝光中学 · 3D 校园</h1><p>v9 全面重分析重建版 · Blender + Three.js</p>
+<div id="ui"><h1>蓝光中学 · 3D 校园</h1><p>v10 GPT操盘版 · Blender + Three.js</p>
 <div class="btns" id="views"></div>
 <div class="btns" style="margin-top:6px"><button id="btnFlags" class="on">彩旗</button><button id="btnLabels" class="on">标注</button><button id="btnSeason">冬季</button><button id="btnSpin">自动旋转</button></div></div>
 <div id="hint">拖动旋转 · 滚轮/双指缩放 · 右键平移</div>
@@ -27,7 +27,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 app.appendChild(renderer.domElement);
 const scene=new THREE.Scene();
@@ -41,10 +41,10 @@ scene.fog=new THREE.Fog(0xd7e4ec,620,1400);
       'gl_FragColor=vec4(c,1.);}'}));
   scene.add(sky);
 }
-const camera=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,0.5,2600);
-camera.position.set(380,300,560);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,0.5,2600);
+camera.position.set(430,330,520);
 const controls=new OrbitControls(camera,renderer.domElement);
-controls.target.set(0,0,70); controls.maxPolarAngle=Math.PI*0.495;
+controls.target.set(0,0,30); controls.maxPolarAngle=Math.PI*0.495;
 controls.maxDistance=950; controls.minDistance=6; controls.enableDamping=true;
 scene.add(new THREE.HemisphereLight(0xeaf4ff,0x93a37e,1.0));
 const sun=new THREE.DirectionalLight(0xfff1da,2.4);
@@ -91,7 +91,7 @@ function facadeTex(floors,cols,base='#a96a4e',blueGround=false){
       g.fillStyle='rgba(255,255,255,.85)';
       for(let i=0;i<cols;i++)g.fillRect(i*cw+cw*.15,y+fh*.30,cw*.7,fh*.38);}
   });}
-function building(x,z,w,d,floors,{base='#a96a4e',roof=0xb9b3aa,cols=null,blueGround=false}={}){
+function building(x,z,w,d,floors,{base='#a96a4e',roof=0x777a77,cols=null,blueGround=false}={}){
   const h=floors*3.6,c=cols||Math.max(3,Math.round(w/4.4));
   const side=new THREE.MeshStandardMaterial({map:facadeTex(floors,c,base,blueGround),roughness:0.92});
   const end=new THREE.MeshStandardMaterial({map:facadeTex(floors,Math.max(2,Math.round(d/4.4)),base),roughness:0.92});
@@ -149,8 +149,8 @@ const plazaTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c6c8c9';g.fillRect(0,0,
   for(let i=0;i<=16;i++){g.beginPath();g.moveTo(i*w/16,0);g.lineTo(i*w/16,h);g.stroke();
     g.beginPath();g.moveTo(0,i*h/16);g.lineTo(w,i*h/16);g.stroke();}},9,11);
 const plazaMat=new THREE.MeshStandardMaterial({map:plazaTex,roughness:0.95});
-plane(104,122,plazaMat,-10,82,0.07); box(9,0.22,9,M(0x3a4048),-10,0.11,82);
-plane(86,50,plazaMat,108,98,0.06); plane(60,40,plazaMat,-150,28,0.06);
+plane(104,122,plazaMat,-10,82,0.07); box(22,0.22,22,M(0x3a4048),-10,0.11,82);
+plane(86,50,plazaMat,108,98,0.06); plane(58,36,plazaMat,-161,53,0.06);
 const roadTex=canvasTex(256,512,(g,w,h)=>{g.fillStyle='#a3a39e';g.fillRect(0,0,w,h);
   g.fillStyle='#d8b93c';g.fillRect(w/2-4,0,8,h);},1,8);
 const roadMat=new THREE.MeshStandardMaterial({map:roadTex,roughness:0.97});
@@ -159,8 +159,8 @@ const roadMat=new THREE.MeshStandardMaterial({map:roadTex,roughness:0.97});
  const av=plane(14,len,roadMat,(138+42)/2,(322+143)/2,0.07);av.rotation.z=-ang;
  for(const s of[-1,1]){const px=Math.cos(ang)*s*11,pz=-Math.sin(ang)*s*11;
    const side=plane(7,len,M(0x9db380),(138+42)/2+px,(322+143)/2+pz,0.05);side.rotation.z=-ang;}}
-plane(640,14,M(0x8f8f8b),0,-148,0.04); plane(16,560,M(0x9a9a94),282,60,0.04);
-plane(14,520,M(0x9a9a94),-282,40,0.04);
+plane(700,14,M(0x8f8f8b),0,-211,0.04); plane(16,560,M(0x9a9a94),282,60,0.04);
+plane(14,560,M(0x9a9a94),-296,40,0.04);
 plane(700,90,M(0x8aa864),-40,360,0.03); /* south loess slope green, no high-rises */
 /* gate apron */
 const gateTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#b5b0a4';g.fillRect(0,0,w,h);
@@ -204,7 +204,7 @@ building(70,39,12,24,4,{blueGround:true});building(146,39,12,24,4,{blueGround:tr
 for(const z of[-22,-54]){
   building(96,z,38,22,2,{base:'#9c6248'});
   const arch=new THREE.Mesh(new THREE.CylinderGeometry(11,11,38,20,1,false,0,Math.PI),
-    new THREE.MeshStandardMaterial({color:0x3f7fb8,roughness:0.45,side:THREE.DoubleSide}));
+    new THREE.MeshStandardMaterial({color:0x42869d,roughness:0.45,side:THREE.DoubleSide}));
   arch.rotation.z=Math.PI/2;arch.rotation.y=Math.PI/2;arch.position.set(96,7.2,z);
   arch.castShadow=true;G.add(arch);}
 /* west teaching x6 + dorms x4 */
@@ -214,8 +214,8 @@ for(const [x,z] of [[-70,-69],[-70,-35],[-144,-52]])box(10,10.8,20,M(0xa96a4e),x
 {const t=textPlane('蓝光第一 我们第一',34,3.4,{fg:'#1d4e9e',font:'bold 96px "Microsoft YaHei",sans-serif'});
  t.position.set(-108,11.5,-10.2);G.add(t);}
 for(const z of[-102,-68,-34,0]){
-  building(-238,z,68,16,5,{base:'#9c6248'});
-  prismRoof(-238,z,69,17.5,2.6,0xd94f6e).position.y=18.2;}
+  building(-249,z,68,16,5,{base:'#a66b60'});
+  prismRoof(-249,z,69,17.5,2.6,0xbe7e85).position.y=18.2;}
 for(const [x,z] of [[-140,27.7],[-84,27.7],[84,68.2],[132,68.2],[84,30.2],[132,30.2]])
   box(0.9,4.6,0.12,M(0xc22e22,0.7),x,2.6,z);
 /* sports east */
@@ -302,11 +302,11 @@ plane(210,120,M(0x6f9c54),-30,215,0.04); plane(150,110,M(0x6f9c54),150,215,0.04)
 const treePts=[];
 {const ax=138,az=322,bx=42,bz=143;
  for(let i=0;i<=24;i++){const t=i/24,x=ax+(bx-ax)*t,z=az+(bz-az)*t;
-   treePts.push([x+10,z-5,1.2],[x-10,z+5,1.2]);}}
+   treePts.push([x+10,z-5,1.2],[x-10,z+5,1.2],[x+16,z-8,1.05],[x-16,z+8,1.05]);}}
 for(let z=24;z<=140;z+=11)treePts.push([-66,z,1],[46,z,1]);
-for(let i=0;i<260;i++)treePts.push([-150+rand()*330,165+rand()*120,0.9+rand()*0.6]);
-for(let i=0;i<90;i++)treePts.push([-220+rand()*120,30+rand()*110,0.9+rand()*0.5]);
-for(let i=0;i<60;i++)treePts.push([-60+rand()*120,-105+rand()*60,0.85+rand()*0.5]);
+for(let i=0;i<520;i++)treePts.push([-150+rand()*330,165+rand()*120,0.9+rand()*0.6]);
+for(let i=0;i<200;i++)treePts.push([-230+rand()*130,20+rand()*130,0.9+rand()*0.5]);
+for(let i=0;i<130;i++)treePts.push([-60+rand()*120,-105+rand()*60,0.85+rand()*0.5]);
 for(let z=-190;z<=300;z+=13)treePts.push([272,z,1,'ginkgo']);
 for(let x=-260;x<=280;x+=15)treePts.push([x,-132,0.95]);
 const trunkGeo=new THREE.CylinderGeometry(0.16,0.24,3.4,7);
@@ -344,9 +344,9 @@ for(let i=0;i<5;i++)building(-330,-120+i*70,26,20,3,{base:'#c4b49c',cols:6});
 /* labels + views + ui */
 label('东南门',150,20,340);label('林荫大道',90,18,232);label('中心广场',-10,16,82);
 label('主楼',0,42,0);label('思贤楼',108,24,58);label('自强楼',108,24,20);label('报告厅',96,20,-38);
-label('教学楼',-130,24,-52);label('宿舍区',-238,30,-51);
+label('教学楼',-130,24,-52);label('宿舍区',-249,30,-51);
 label('北篮球场',218,16,-168);label('田径场',218,18,-48);label('南篮球场',218,16,72);
-const views={'鸟瞰全景':[[380,300,560],[0,0,70]],'校门大道':[[210,60,430],[90,10,220]],
+const views={'鸟瞰全景':[[430,330,520],[0,0,30]],'校门大道':[[210,60,430],[90,10,220]],
  '中心广场':[[-10,42,270],[-10,12,40]],'思贤自强楼':[[108,52,190],[108,8,30]],
  '田径场':[[218,150,190],[218,0,-48]],'宿舍教学区':[[-170,120,190],[-170,0,-50]]};
 const viewsEl=document.getElementById('views');
