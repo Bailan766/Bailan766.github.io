@@ -15,7 +15,7 @@ button:hover{background:#eef5fa}button.on{background:#2f6fb2;color:#fff;border-c
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <div id="app"></div>
-<div id="ui"><h1>蓝光中学 · 3D 校园</h1><p>教学楼数量校正版 · Blender + Three.js</p>
+<div id="ui"><h1>蓝光中学 · 3D 校园</h1><p>思贤楼自强楼报告厅版 · Blender + Three.js</p>
 <div class="btns" id="views"></div>
 <div class="btns" style="margin-top:6px"><button id="btnFlags" class="on">彩旗</button><button id="btnLabels" class="on">标注</button><button id="btnSeason">冬季</button><button id="btnSpin">自动旋转</button></div></div>
 <div id="hint">拖动旋转 · 滚轮/双指缩放 · 右键平移</div>
@@ -214,8 +214,6 @@ for(const [x,z] of [[-106,-135],[-106,-101],[-100,-84]])box(10,10.8,19,M(0xc08a6
   t.position.set(-62,11.5,-76.2);G.add(t);
   const t2=textPlane('山登绝顶我为峰',26,3.2,{fg:'#1d4e9e',font:'bold 96px "Microsoft YaHei",sans-serif'});
   t2.position.set(-138,11.5,-76.2);G.add(t2);
-  const t3=textPlane('自强楼',3.4,10,{fg:'#1d4e9e',font:'bold 150px "Microsoft YaHei",sans-serif'});
-  t3.position.set(-106.6,9,-84);t3.rotation.y=Math.PI/2;G.add(t3);
   const roofSign=textPlane('创 中 国 名 校',40,4,{fg:'#c9a24d',font:'bold 110px "Microsoft YaHei",serif'});
   roofSign.position.set(-62,17.5,-118);G.add(roofSign);}
 for(const z of[-118,-90,-28,0]){                                     // 4 pink dorms, west middle
@@ -257,15 +255,19 @@ for(const dz of[-38,38]){const gm=M(0xf2f2f2,0.4);
     f.position.set(x,1.4,z);f.rotation.y=ry;G.add(f);};
   mk(98,198,-166,0);mk(98,198,-18,0);mk(148,149,-92,Math.PI/2);mk(148,247,-92,Math.PI/2);
   mk(92,198,-223,0);mk(92,198,41,0);}
-for(const [x,z,w,d] of [[98,-72,34,20],[98,-40,34,20]]){             // blue arched halls
+for(const [x,z,w,d] of [[118,-88,36,22],[118,-122,36,22]]){           // two lecture halls (blue arch roofs)
   building(x,z,w,d,2,{base:'#b98a6c'});
   const arch=new THREE.Mesh(new THREE.CylinderGeometry(d/2,d/2,w,20,1,false,0,Math.PI),
     new THREE.MeshStandardMaterial({color:0x3f7fb8,roughness:0.45,side:THREE.DoubleSide}));
   arch.rotation.z=Math.PI/2;arch.rotation.y=Math.PI/2;arch.position.set(x,7.2,z);
   arch.castShadow=true;G.add(arch);
 }
-building(108,-52,80,15,4,{blueGround:true});corridor(108,-44.5,80,4); // east complex north wing
-building(108,2,84,15,4,{blueGround:true});corridor(108,9.5,84,4);     // east complex south wing
+building(108,-52,80,15,4,{blueGround:true});corridor(108,-44.5,80,4); // Ziqiang Lou (north)
+building(108,2,84,15,4,{blueGround:true});corridor(108,9.5,84,4);     // Sixian Lou (south)
+{const s1=textPlane('思 贤 楼',22,3.6,{fg:'#1d4e9e',font:'bold 130px "Microsoft YaHei",sans-serif'});
+ s1.position.set(108,13.5,9.8);G.add(s1);
+ const s2=textPlane('自 强 楼',22,3.6,{fg:'#1d4e9e',font:'bold 130px "Microsoft YaHei",sans-serif'});
+ s2.position.set(108,13.5,-44.2);G.add(s2);}
 building(72,-25,15,40,4,{blueGround:true});                             // east complex west wing
 building(144,-25,15,40,4,{blueGround:true});                            // east complex east wing
 /* ---------- gate: southeast, opening east (satellite) ---------- */
@@ -385,7 +387,7 @@ for(let i=0;i<9;i++)building(-215+i*54,-272,40,20,14+((i*7)%6),{base:i%2?'#c9b39
 for(let i=0;i<5;i++)building(348,-170+i*84,20,42,12+((i*5)%6),{base:'#bfb6a8',cols:9});
 for(let i=0;i<5;i++)building(-318,-150+i*84,20,42,11+((i*3)%6),{base:'#c4b49c',cols:9});
 label('东南门',252,18,118);label('林荫大道',124,16,118);label('中心广场',0,15,42);
-label('主楼',0,40,-24);label('教学楼',-118,22,-50);label('宿舍区',-206,27,-59);
+label('主楼',0,40,-24);label('教学楼',-106,22,-118);label('思贤楼',108,22,2);label('自强楼',108,22,-52);label('报告厅',118,18,-105);label('宿舍区',-206,27,-59);
 label('北球场',198,14,-196);label('田径场',198,16,-92);label('南球场',198,14,14);
 const VIEWS={'鸟瞰全景':[[340,250,430],[0,0,0]],'东南门':[[330,10,190],[245,7,112]],
   '林荫大道':[[232,4.5,118],[40,7,112]],'中心广场':[[54,18,138],[0,10,8]],
