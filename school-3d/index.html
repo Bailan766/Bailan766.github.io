@@ -15,7 +15,7 @@ button:hover{background:#eef5fa}button.on{background:#2f6fb2;color:#fff;border-c
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <div id="app"></div>
-<div id="ui"><h1>蓝光中学 · 3D 校园</h1><p>思贤楼照片细节版 · Blender + Three.js</p>
+<div id="ui"><h1>蓝光中学 · 3D 校园</h1><p>照片细节补全版 · Blender + Three.js</p>
 <div class="btns" id="views"></div>
 <div class="btns" style="margin-top:6px"><button id="btnFlags" class="on">彩旗</button><button id="btnLabels" class="on">标注</button><button id="btnSeason">冬季</button><button id="btnSpin">自动旋转</button></div></div>
 <div id="hint">拖动旋转 · 滚轮/双指缩放 · 右键平移</div>
@@ -332,6 +332,23 @@ for(const [x,z] of [[40,104],[90,104],[140,104],[190,104],[40,132],[90,132],[140
   box(2.2,0.18,1.2,M(0xb9b9b4),x,0.85,z);
   box(0.3,0.8,1.0,M(0xa9a9a4),x-0.8,0.4,z);box(0.3,0.8,1.0,M(0xa9a9a4),x+0.8,0.4,z);
   box(2.0,0.16,0.5,M(0xb9b9b4),x,0.55,z+1.25);box(2.0,0.16,0.5,M(0xb9b9b4),x,0.55,z-1.25);}
+/* ---------- photo details: lanterns, slogans, couplets, boards ---------- */
+for(let i=0;i<8;i++)sph(0.55,M(0xc22e22,0.6),-21+i*6,5.6,-8.5,1,1.15,1);   // red lanterns at main entrance
+{const g1=textPlane('教育改变命运',30,3.2,{fg:'#e3b94e',font:'bold 110px "Microsoft YaHei",serif'});
+ g1.position.set(-44,19,-13.8);G.add(g1);
+ const g2=textPlane('文化铸造思想',30,3.2,{fg:'#e3b94e',font:'bold 110px "Microsoft YaHei",serif'});
+ g2.position.set(44,19,-13.8);G.add(g2);
+ const v1=textPlane('山登绝顶我为峰',3.4,14,{fg:'#dfe9f5',font:'bold 96px "Microsoft YaHei",serif'});
+ v1.position.set(70,8,-44.2);G.add(v1);
+ const v2=textPlane('到无边天作岸',3.4,14,{fg:'#dfe9f5',font:'bold 96px "Microsoft YaHei",serif'});
+ v2.position.set(146,8,-44.2);G.add(v2);}
+for(const [x,z] of [[84,9.8],[132,9.8],[84,-44.2],[132,-44.2],[-150,-76.2],[-62,-76.2]])
+  box(0.9,4.6,0.12,M(0xc22e22,0.7),x,2.6,z);                            // red couplets
+for(const [x,z,ry] of [[24,104,0],[84,104,0],[164,104,0],[-64,60,Math.PI/2],[64,60,-Math.PI/2]]){
+  box(3.4,2.2,0.18,M(0x2e6fb0,0.6),x,1.7,z,ry);                         // notice boards
+  box(0.18,1.2,0.18,M(0x555c62),x-1.3,0.6,z);box(0.18,1.2,0.18,M(0x555c62),x+1.3,0.6,z);}
+for(const sx of[-1,1])for(let i=0;i<5;i++)                              // roof pergola frames on main wings
+  box(0.5,2.6,14,M(0x8a6a52),sx*(30+i*9),24.6,-24);
 /* ---------- trees (instanced, seasonal) ---------- */
 const treePts=[];
 for(let x=8;x<=238;x+=9)treePts.push([x,106,1.15],[x,130,1.15]);     // avenue canopy tunnel
