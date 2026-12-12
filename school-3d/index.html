@@ -15,7 +15,7 @@ button:hover{background:#eef5fa}button.on{background:#2f6fb2;color:#fff;border-c
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <div id="app"></div>
-<div id="ui"><h1>蓝光中学 · 3D 校园</h1><p>卫星图布局校正版 · Blender + Three.js</p>
+<div id="ui"><h1>蓝光中学 · 3D 校园</h1><p>航拍全景校正版 · Blender + Three.js</p>
 <div class="btns" id="views"></div>
 <div class="btns" style="margin-top:6px"><button id="btnFlags" class="on">彩旗</button><button id="btnLabels" class="on">标注</button><button id="btnSeason">冬季</button><button id="btnSpin">自动旋转</button></div></div>
 <div id="hint">拖动旋转 · 滚轮/双指缩放 · 右键平移</div>
@@ -42,9 +42,9 @@ scene.fog=new THREE.Fog(0xd7e4ec,620,1400);
   scene.add(sky);
 }
 const camera=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,0.5,2600);
-camera.position.set(270,230,400);
+camera.position.set(340,250,430);
 const controls=new OrbitControls(camera,renderer.domElement);
-controls.target.set(10,0,10); controls.maxPolarAngle=Math.PI*0.495;
+controls.target.set(0,0,0); controls.maxPolarAngle=Math.PI*0.495;
 controls.maxDistance=950; controls.minDistance=6; controls.enableDamping=true;
 scene.add(new THREE.HemisphereLight(0xeaf4ff,0x93a37e,1.0));
 const sun=new THREE.DirectionalLight(0xfff1da,2.4);
@@ -147,8 +147,8 @@ const plazaTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#c6c8c9';g.fillRect(0,0,
   g.strokeStyle='rgba(110,115,120,.5)';g.lineWidth=2;
   for(let i=0;i<=16;i++){g.beginPath();g.moveTo(i*w/16,0);g.lineTo(i*w/16,h);g.stroke();
     g.beginPath();g.moveTo(0,i*h/16);g.lineTo(w,i*h/16);g.stroke();}},10,9);
-plane(128,104,new THREE.MeshStandardMaterial({map:plazaTex,roughness:0.95}),0,42,0.07);
-box(9,0.22,9,M(0x3a4048),0,0.11,42);
+plane(128,104,new THREE.MeshStandardMaterial({map:plazaTex,roughness:0.95}),-18,42,0.07);
+box(9,0.22,9,M(0x3a4048),-18,0.11,42);
 const roadTex=canvasTex(256,512,(g,w,h)=>{g.fillStyle='#a3a39e';g.fillRect(0,0,w,h);
   g.fillStyle='#d8b93c';g.fillRect(w/2-4,0,8,h);
   g.fillStyle='rgba(255,255,255,.8)';
@@ -168,6 +168,8 @@ plane(16,460,M(0x9a9a94),-262,0,0.04);                               // west roa
 plane(640,34,M(0x5d8a96),0,238,0.03);                                // river band south
 plane(640,26,M(0x6f9c54),0,208,0.035);
 plane(200,300,M(0xb9b4a8),-118,-30,0.045);
+plane(14,150,roadMat,-92,44,0.06);                                    // road north along plaza west
+plane(64,52,new THREE.MeshStandardMaterial({map:plazaTex,roughness:0.95}),72,30,0.06); // east secondary court
 /* ---------- main building ---------- */
 building(-44,-24,56,20,6);building(44,-24,56,20,6);
 for(const sx of[-1,1]){ // L-shaped side wings turning south + connector bridges
@@ -231,10 +233,10 @@ const courtTex=canvasTex(768,512,(g,w,h)=>{g.fillStyle='#2e6fb0';g.fillRect(0,0,
     g.beginPath();g.arc(x+ww/2,y+hh/2,30,0,7);g.stroke();
     g.strokeRect(x+7,y+hh/2-42,52,84);g.strokeRect(x+ww-59,y+hh/2-42,52,84);}});
 const courtMat=new THREE.MeshStandardMaterial({map:courtTex,roughness:0.95});
-plane(76,58,courtMat,104,-138,0.08);                                 // NE courts
-plane(88,56,courtMat,196,52,0.08);                                   // SE courts by the gate
-for(const [x,z] of [[80,-150],[104,-150],[128,-150],[80,-126],[104,-126],[128,-126],
-                   [168,40],[196,40],[224,40],[168,64],[196,64],[224,64]]){
+plane(88,52,courtMat,198,-196,0.08);                                 // courts at track north end
+plane(88,52,courtMat,198,14,0.08);                                   // courts at track south end
+for(const [x,z] of [[170,-208],[198,-208],[226,-208],[170,-184],[198,-184],[226,-184],
+                   [170,2],[198,2],[226,2],[170,26],[198,26],[226,26]]){
   cyl(0.16,0.16,3.9,M(0x3c5a4a),x,1.95,z);box(1.8,1.1,0.12,M(0xeef2f4),x,3.6,z+1.3);}
 const trackTex=canvasTex(640,1024,(g,w,h)=>{                         // long axis N-S
   g.fillStyle='#b84a38';g.fillRect(0,0,w,h);
@@ -254,7 +256,7 @@ for(const dz of[-38,38]){const gm=M(0xf2f2f2,0.4);
   const mk=(w,x,z,ry)=>{const f=new THREE.Mesh(new THREE.PlaneGeometry(w,2.8),fm);
     f.position.set(x,1.4,z);f.rotation.y=ry;G.add(f);};
   mk(98,198,-166,0);mk(98,198,-18,0);mk(148,149,-92,Math.PI/2);mk(148,247,-92,Math.PI/2);
-  mk(80,104,-168,0);mk(92,196,22,0);}
+  mk(92,198,-223,0);mk(92,198,41,0);}
 for(const [x,z,w,d] of [[98,-72,34,20],[98,-40,34,20]]){             // blue arched halls
   building(x,z,w,d,2,{base:'#b98a6c'});
   const arch=new THREE.Mesh(new THREE.CylinderGeometry(d/2,d/2,w,20,1,false,0,Math.PI),
@@ -262,6 +264,7 @@ for(const [x,z,w,d] of [[98,-72,34,20],[98,-40,34,20]]){             // blue arc
   arch.rotation.z=Math.PI/2;arch.rotation.y=Math.PI/2;arch.position.set(x,7.2,z);
   arch.castShadow=true;G.add(arch);
 }
+building(104,-6,74,15,4,{blueGround:true});corridor(104,1.5,74,4);   // east teaching bar
 /* ---------- gate: southeast, opening east (satellite) ---------- */
 {box(1.8,4.8,48,M(0x232a33,0.6),258,2.4,84);
   const name=textPlane('蓝 光 中 学',42,4.4,{fg:'#e3b94e',font:'bold 170px "Microsoft YaHei",serif'});
@@ -380,8 +383,8 @@ for(let i=0;i<5;i++)building(348,-170+i*84,20,42,12+((i*5)%6),{base:'#bfb6a8',co
 for(let i=0;i<5;i++)building(-318,-150+i*84,20,42,11+((i*3)%6),{base:'#c4b49c',cols:9});
 label('东南门',252,18,118);label('林荫大道',124,16,118);label('中心广场',0,15,42);
 label('主楼',0,40,-24);label('教学楼',-118,22,-50);label('宿舍区',-206,27,-59);
-label('篮球场',104,14,-138);label('田径场',198,16,-92);label('东南球场',196,14,52);
-const VIEWS={'鸟瞰全景':[[270,230,400],[10,0,10]],'东南门':[[330,10,190],[245,7,112]],
+label('北球场',198,14,-196);label('田径场',198,16,-92);label('南球场',198,14,14);
+const VIEWS={'鸟瞰全景':[[340,250,430],[0,0,0]],'东南门':[[330,10,190],[245,7,112]],
   '林荫大道':[[232,4.5,118],[40,7,112]],'中心广场':[[54,18,138],[0,10,8]],
   '主楼':[[44,14,52],[0,16,-22]],'教学楼':[[-52,15,66],[-118,8,-30]],'田径场':[[104,56,20],[198,2,-92]]};
 let tween=null;
